@@ -45,6 +45,44 @@
             z-index: 10;
         }
 
+        /* Telas (Central e Apresentações) na mesma página */
+        .view {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #apresentacoes { display: none; }
+        #apresentacoes:target { display: flex; }
+        #apresentacoes:target ~ #central { display: none; }
+
+        /* Botão Voltar Canto Superior Esquerdo */
+        .back-link {
+            position: absolute;
+            top: 48px;
+            left: 60px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid var(--blue-light);
+            border-radius: 12px;
+            color: var(--blue-secondary);
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            border-color: var(--blue-primary);
+            color: var(--blue-primary);
+            transform: translateX(-4px);
+        }
+
         /* Container Principal */
         .link-tree-container {
             width: 100%;
@@ -181,6 +219,11 @@
                 margin-left: auto;
                 margin-right: auto;
             }
+            .back-link {
+                position: static;
+                align-self: flex-start;
+                margin-bottom: 24px;
+            }
             h1 { font-size: 32px; }
             .link-tree-container { grid-template-columns: 1fr; gap: 16px; }
             .header-section { margin-bottom: 28px; }
@@ -194,6 +237,67 @@
 <body>
 
     <img src="https://i.ibb.co/Y7nSVRPw/oie-transparent.png" alt="Contele Teams Logo" class="logo-top-right">
+
+    <!-- Tela: Apresentações (abre pelo card "Apresentações - API, Automações e Dashboards") -->
+    <section id="apresentacoes" class="view">
+
+        <a href="#" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Central de Links
+        </a>
+
+        <div class="header-section">
+            <i class="fa-solid fa-display"></i>
+            <h1>Apresentações Comerciais</h1>
+            <p>API, Automações e Dashboards Personalizados do Contele Teams.</p>
+        </div>
+
+        <div class="link-tree-container">
+
+            <a href="https://produto-contele.github.io/API/" target="_blank" class="link-card">
+                <div class="link-icon">
+                    <i class="fa-solid fa-plug"></i>
+                </div>
+                <div class="link-content">
+                    <span class="link-title">Apresentação Comercial da API</span>
+                    <span class="link-subtitle">Guia visual para integração e escopo de projetos.</span>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a href="https://produto-contele.github.io/automacoes/" target="_blank" class="link-card">
+                <div class="link-icon">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <div class="link-content">
+                    <span class="link-title">Apresentação Comercial de Automações</span>
+                    <span class="link-subtitle">Fluxos automáticos para otimizar a operação do cliente.</span>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+            <a href="https://produto-contele.github.io/dashboards/" target="_blank" class="link-card">
+                <div class="link-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <div class="link-content">
+                    <span class="link-title">Apresentação Comercial de Dashboards Personalizados</span>
+                    <span class="link-subtitle">Indicadores e painéis sob medida para a gestão do cliente.</span>
+                </div>
+                <div class="link-arrow">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Tela: Central de Links -->
+    <section id="central" class="view">
 
     <div class="header-section">
         <i class="fa-solid fa-headset"></i>
@@ -216,13 +320,13 @@
             </div>
         </a>
         
-        <a href="https://produto-contele.github.io/API/" target="_blank" class="link-card">
+        <a href="#apresentacoes" class="link-card">
             <div class="link-icon">
                 <i class="fa-solid fa-display"></i>
             </div>
             <div class="link-content">
-                <span class="link-title">Apresentação Comercial da API</span>
-                <span class="link-subtitle">Guia visual para integração e escopo de projetos.</span>
+                <span class="link-title">Apresentações - API, Automações e Dashboards</span>
+                <span class="link-subtitle">Materiais comerciais de API, Automações e Dashboards Personalizados.</span>
             </div>
             <div class="link-arrow">
                 <i class="fa-solid fa-chevron-right"></i>
@@ -308,6 +412,8 @@
         </a>
 
     </div>
+
+    </section>
 
 </body>
 </html>
